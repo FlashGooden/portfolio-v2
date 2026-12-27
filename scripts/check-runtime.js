@@ -14,5 +14,8 @@ if (process.versions.node !== expectedNode || actualNpm !== expectedNpm) {
   console.error(
     "Run nvm install && nvm use in the repository root and check your PATH."
   )
+  console.error(
+    `If only npm differs, run npm install -g npm@${expectedNpm}. nvm does not reset it.`
+  )
   process.exitCode = 1
 }

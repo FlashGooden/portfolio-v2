@@ -18,19 +18,19 @@ node scripts/check-runtime.js && npm ci && npm test
 
 No application environment variables, credentials or `.env` files are required. Gatsby sets `NODE_ENV` for each command. Keep local `.env*` files out of Git.
 
-The runtime check works before installing dependencies. If `node` is missing, install the pinned release first. If the check reports a mismatch or missing npm, run `nvm use` in this shell and verify `node --version` and `npm --version`. Install with dev dependencies enabled. Keep the version 2 lockfile and avoid peer overrides.
+The runtime check works before installing dependencies. If `node` is missing, install the pinned release first. If the check reports a mismatch or missing npm, run `nvm use` in this shell and verify `node --version` and `npm --version`. If only npm differs, run `npm install -g npm@10.9.9`, because nvm does not reset npm for a Node version that is already installed. Install with dev dependencies enabled. Keep the version 2 lockfile and avoid peer overrides.
 
 ## Develop and verify
 
-| Command | What it does |
-| --- | --- |
-| `npm run develop` or `npm start` | Start the development site at [localhost:8000](http://localhost:8000) with live reload. |
-| `npm test` | Check the runtime, type-check the verification scripts, build the production site and run the smoke tests. Stops at the first failing step. |
-| `npm run typecheck` | Check the JavaScript in `scripts/` and `test/` with TypeScript, without emitting files. |
-| `npm run build` | Generate the production site in `public/`. |
-| `npm run smoke` | Test the missing-npm case and the existing production build. Starts and stops Gatsby on `127.0.0.1:9046`. |
-| `npm run serve` | Preview the last build at [localhost:9000](http://localhost:9000). Stop with Ctrl+C. |
-| `npm run clean` | Delete `.cache/`, `public/` and Gatsby’s build caches. Check for local work there first. |
+| Command                          | What it does                                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run develop` or `npm start` | Start the development site at [localhost:8000](http://localhost:8000) with live reload.                                                     |
+| `npm test`                       | Check the runtime, type-check the verification scripts, build the production site and run the smoke tests. Stops at the first failing step. |
+| `npm run typecheck`              | Check the JavaScript in `scripts/` and `test/` with TypeScript, without emitting files.                                                     |
+| `npm run build`                  | Generate the production site in `public/`.                                                                                                  |
+| `npm run smoke`                  | Test the missing-npm case and the existing production build. Starts and stops Gatsby on `127.0.0.1:9046`.                                   |
+| `npm run serve`                  | Preview the last build at [localhost:9000](http://localhost:9000). Stop with Ctrl+C.                                                        |
+| `npm run clean`                  | Delete `.cache/`, `public/` and Gatsby’s build caches. Check for local work there first.                                                    |
 
 Stop the development server before building in the same checkout. For a fresh rebuild, use a disposable checkout or run `npm run clean && npm test` once the generated directories are safe to remove.
 
