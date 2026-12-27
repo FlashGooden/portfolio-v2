@@ -1,102 +1,51 @@
-<!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
-<p align="center">
-  <a href="https://www.gatsbyjs.org">
-    <img alt="Gatsby" src="https://www.gatsbyjs.org/monogram.svg" width="60" />
-  </a>
-</p>
+# Troy Gooden’s portfolio
 
+Source for [troygood.dev](https://troygood.dev), built with Gatsby 5.8.1, React 18.2, JavaScript/JSX and styled-components 5.3.9.
 
-Kick off your project with this default boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
+## Start from a clean checkout
 
-_Have another more specific idea? You may want to check out our vibrant collection of [official and community-created starters](https://www.gatsbyjs.org/docs/gatsby-starters/)._
+Use [FlashGooden/portfolio-v2](https://github.com/FlashGooden/portfolio-v2) on `master`. If you have multiple copies, check `git rev-parse --show-toplevel`, `git remote get-url origin` and `git status -sb` before editing. Use a new directory for a clean run. `npm ci` replaces its entire `node_modules/` directory.
 
-## 🚀 Quick start
+The tested pair is **Node 22.24.0** (`.nvmrc`) and **npm 10.9.9** (bundled with that Node release and pinned in `package.json`). Use [nvm](https://github.com/nvm-sh/nvm) or install that pair directly and skip the two nvm commands.
 
-1.  **Create a Gatsby site.**
+```sh
+git clone --branch master https://github.com/FlashGooden/portfolio-v2.git
+cd portfolio-v2
+nvm install
+nvm use
+node scripts/check-runtime.js && npm ci && npm test
+```
 
-    Use the Gatsby CLI to create a new site, specifying the default starter.
+No application environment variables, credentials or `.env` files are required. Gatsby sets `NODE_ENV` for each command. Keep local `.env*` files out of Git.
 
-    ```shell
-    # create a new Gatsby site using the default starter
-    gatsby new my-default-starter https://github.com/gatsbyjs/gatsby-starter-default
-    ```
+The runtime check works before installing dependencies. If `node` is missing, install the pinned release first. If the check reports a mismatch or missing npm, run `nvm use` in this shell and verify `node --version` and `npm --version`. If only npm differs, run `npm install -g npm@10.9.9`, because nvm does not reset npm for a Node version that is already installed. Install with dev dependencies enabled. Keep the version 2 lockfile and avoid peer overrides.
 
-1.  **Start developing.**
+## Develop and verify
 
-    Navigate into your new site’s directory and start it up.
+| Command                          | What it does                                                                                                                                |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run develop` or `npm start` | Start the development site at [localhost:8000](http://localhost:8000) with live reload.                                                     |
+| `npm test`                       | Check the runtime, type-check the verification scripts, build the production site and run the smoke tests. Stops at the first failing step. |
+| `npm run typecheck`              | Check the JavaScript in `scripts/` and `test/` with TypeScript, without emitting files.                                                     |
+| `npm run build`                  | Generate the production site in `public/`.                                                                                                  |
+| `npm run smoke`                  | Test the missing-npm case and the existing production build. Starts and stops Gatsby on `127.0.0.1:9046`.                                   |
+| `npm run serve`                  | Preview the last build at [localhost:9000](http://localhost:9000). Stop with Ctrl+C.                                                        |
+| `npm run clean`                  | Delete `.cache/`, `public/` and Gatsby’s build caches. Check for local work there first.                                                    |
 
-    ```shell
-    cd my-default-starter/
-    gatsby develop
-    ```
+Stop the development server before building in the same checkout. For a fresh rebuild, use a disposable checkout or run `npm run clean && npm test` once the generated directories are safe to remove.
 
-1.  **Open the source code and start editing!**
+The HTTP checks require a successful response and page-specific content on `/` and `/archive/`. The homepage initially serves an animation, so the checks also fetch its Gatsby page data. For a browser check, run `npm run serve`, wait for Troy’s name to appear, then follow **Archive of projects** and confirm the table has project rows. If port 9046 is occupied, free it before rerunning the tests.
 
-    Your site is now running at `http://localhost:8000`!
+## Where to make changes
 
-    _Note: You'll also see a second link: _`http://localhost:8000/___graphql`_. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby tutorial](https://www.gatsbyjs.org/tutorial/part-five/#introducing-graphiql)._
+- **Homepage** — `src/pages/index.js` queries Markdown under `content/` in the `hero`, `about`, `jobs`, `projects` and `contact` directories. Section components live in `src/components/sections/`.
+- **Projects** — `src/pages/archive.js` builds `/archive/`. Both lists exclude projects with `showInProjects: false`. Individual projects link out to repositories or external sites.
+- **Writing** — `content/posts/` feeds `/pensieve/` and `/pensieve/tags/`. Detail page creation is disabled in `gatsby-node.js`. The missing-page component is `src/pages/404.js`.
+- **Presentation** — `src/components/layout.js` wraps pages. `src/styles/theme.js`, `GlobalStyle.js` and component-level styled-components control appearance.
+- **Configuration** — `src/config/index.js` holds metadata and navigation. `gatsby-config.js` wires plugins and sources, `gatsby-node.js` defines import aliases, and `static/` contains files copied unchanged.
 
-    Open the `my-default-starter` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
+## Build and deployment
 
-## 🧐 What's inside?
+The repository’s build command is `npm run build` and the publish directory is `public/`. Local verification does not deploy. Netlify [reads the Node pin from the base directory](https://docs.netlify.com/build/configure-builds/manage-dependencies/). Check hosted settings before release. See the [build baseline and follow-ups](docs/build-baseline.md) for verification results and known warnings.
 
-A quick look at the top-level files and directories you'll see in a Gatsby project.
-
-    .
-    ├── node_modules
-    ├── src
-    ├── .gitignore
-    ├── .prettierrc
-    ├── gatsby-browser.js
-    ├── gatsby-config.js
-    ├── gatsby-node.js
-    ├── gatsby-ssr.js
-    ├── LICENSE
-    ├── package-lock.json
-    ├── package.json
-    └── README.md
-
-1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
-
-2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page template. `src` is a convention for “source code”.
-
-3.  **`.gitignore`**: This file tells git which files it should not track / not maintain a version history for.
-
-4.  **`.prettierrc`**: This is a configuration file for [Prettier](https://prettier.io/). Prettier is a tool to help keep the formatting of your code consistent.
-
-5.  **`gatsby-browser.js`**: This file is where Gatsby expects to find any usage of the [Gatsby browser APIs](https://www.gatsbyjs.org/docs/browser-apis/) (if any). These allow customization/extension of default Gatsby settings affecting the browser.
-
-6.  **`gatsby-config.js`**: This is the main configuration file for a Gatsby site. This is where you can specify information about your site (metadata) like the site title and description, which Gatsby plugins you’d like to include, etc. (Check out the [config docs](https://www.gatsbyjs.org/docs/gatsby-config/) for more detail).
-
-7.  **`gatsby-node.js`**: This file is where Gatsby expects to find any usage of the [Gatsby Node APIs](https://www.gatsbyjs.org/docs/node-apis/) (if any). These allow customization/extension of default Gatsby settings affecting pieces of the site build process.
-
-8.  **`gatsby-ssr.js`**: This file is where Gatsby expects to find any usage of the [Gatsby server-side rendering APIs](https://www.gatsbyjs.org/docs/ssr-apis/) (if any). These allow customization of default Gatsby settings affecting server-side rendering.
-
-9.  **`LICENSE`**: Gatsby is licensed under the MIT license.
-
-10. **`package-lock.json`** (See `package.json` below, first). This is an automatically generated file based on the exact versions of your npm dependencies that were installed for your project. **(You won’t change this file directly).**
-
-11. **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the project’s name, author, etc). This manifest is how npm knows which packages to install for your project.
-
-12. **`README.md`**: A text file containing useful reference information about your project.
-
-## 🎓 Learning Gatsby
-
-Looking for more guidance? Full documentation for Gatsby lives [on the website](https://www.gatsbyjs.org/). Here are some places to start:
-
-- **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.org/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
-
-- **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.org/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
-
-## 💫 Deploy
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-default)
-
-[![Deploy with ZEIT Now](https://zeit.co/button)](https://zeit.co/import/project?template=https://github.com/gatsbyjs/gatsby-starter-default)
-
-Shoutout to Brittany Chiang for her template, I will be modding it. Please check out her stuff at https://brittanychiang.com/
-<h1 align="center">
-  Gatsby's default starter
-</h1>
-
-<!-- AUTO-GENERATED-CONTENT:END -->
+Based on [Brittany Chiang’s portfolio](https://brittanychiang.com/). See [LICENSE](LICENSE).
