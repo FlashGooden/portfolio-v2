@@ -2,6 +2,14 @@
 
 Start with the [feature workflow](docs/feature-workflow.md). Keep decisions and evidence in the linked GitHub issue and PR.
 
+## Optional skills
+
+Follow the linked steps manually if a skill is unavailable. Only humans grant approvals.
+
+- Before plan approval, [challenge the proposal](docs/feature-workflow.md#challenge-the-proposal) with `challenge-the-feature`.
+- During planning, test review and handoff, [verify each slice](docs/feature-workflow.md#verify-each-slice) with `verify-the-feature`.
+- After delivery, rejection or regression, [review what happened](docs/feature-workflow.md#learn-from-the-outcome) with `learn-from-the-feature`.
+
 ## Before editing
 
 - Check `git rev-parse --show-toplevel`, `git remote get-url origin` and `git status -sb`. The repository is `FlashGooden/portfolio-v2`. Preserve unrelated work.
