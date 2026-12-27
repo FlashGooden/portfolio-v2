@@ -4,6 +4,14 @@ Start from [AGENTS.md](../AGENTS.md). Find the GitHub issue for the feature or d
 Use the issue for scope and decisions. Use each pull request for its own tests, review and results.
 Link the two so the next contributor can find the approvals.
 
+The steps below work without installing any skills. Reuse prior findings and link to the original evidence.
+Use Grilling for product decisions with the maintainer and Ponytail to review complexity and find simpler options.
+Use Pstack for architecture, impact analysis, direct verification, root causes and structural fixes.
+These tools cannot approve work.
+
+When the [templates from #48](https://github.com/FlashGooden/portfolio-v2/issues/48) are available, use their issue and PR fields for these records.
+Follow `docs/testing.md` once [#50](https://github.com/FlashGooden/portfolio-v2/issues/50) adds it.
+
 ## Agree on the outcome
 
 1. Identify the visitor or maintainer, the current behavior and the outcome they need.
@@ -13,7 +21,8 @@ Link the two so the next contributor can find the approvals.
    Include any relevant failure cases, keyboard interactions and differences between desktop and mobile.
 3. Trace the affected content, queries, routes and components.
    Describe the smallest design that meets the criteria, its risks and how to verify it.
-4. Ask the maintainer to approve the scope, criteria, design and verification plan explicitly.
+4. [Challenge the proposal](#challenge-the-proposal) and separate proposed checks from agreed requirements.
+5. Ask the maintainer to approve the scope, criteria, design and verification plan explicitly.
    Wait for that decision before starting tests or edits. Link the approval in the issue.
 
 For example, a proposed archive filter might have this criterion.
@@ -30,6 +39,21 @@ Keep small design decisions in the issue.
 For a consequential choice such as changing how Gatsby generates routes, write a short architecture decision record (ADR) in `docs/adr/`.
 Create the directory with the first record. Describe the context, alternatives, decision and consequences.
 Link the record from the issue.
+
+### Challenge the proposal
+
+Use `challenge-the-feature` or compare the proposed change with what a visitor can do today.
+Keep settled Grilling decisions and deferrals. Take only unresolved choices back to Grilling or ask the maintainer directly.
+In the issue or linked design, record the outcome and baseline once. Mark unknowns explicitly.
+
+1. Rank up to three assumptions that could change the plan. Give evidence or a counterexample for each.
+2. Recommend whether to proceed, narrow, reframe or defer. Explain why and what would change the recommendation.
+3. Carry risks into [proposed checks](#verify-each-slice). Keep them separate from approved criteria until the maintainer accepts them.
+
+For the [proposed pilot in #54](https://github.com/FlashGooden/portfolio-v2/issues/54), a signed-out visitor should reach the intended résumé on desktop and mobile.
+The [desktop link](../src/components/nav.js) and [mobile link](../src/components/menu.js) point to the same Drive URL.
+Both could point to an old or private PDF. Defer changing the links until the maintainer identifies the intended PDF and confirms the baseline.
+The pilot requires separate approval.
 
 ### Content and architecture
 
@@ -54,7 +78,7 @@ For each slice, record the following in the issue before writing tests.
 | --- | --- |
 | Outcome | A result they can verify and the criteria this slice covers |
 | Dependency and base | Any prerequisite PR and the branch this PR targets |
-| Tests | Named checks, expected results and how to run them |
+| Tests | Link to the [checks for this slice](#verify-each-slice) and how to run them |
 | Estimate | Additions plus deletions, including tests and documentation |
 | Deferred work | What remains and which slice will cover it |
 
@@ -63,6 +87,26 @@ Start the first PR and any independent PRs from the updated default branch.
 If a slice requires an unmerged predecessor, create a GitHub stack.
 Branch each dependent layer from its immediate predecessor and target that predecessor's branch in the PR.
 Link the PRs in order and repeat test approval and final review for each layer.
+
+### Verify each slice
+
+Keep one table per slice, either manually or with `verify-the-feature`.
+Start it in the issue during planning and link it from the draft PR.
+Keep the criterion IDs. Give each distinct result a row and update it through test review and final handoff.
+Mark proposed checks as planned. Record the failure each named test or manual procedure should catch.
+
+Suppose the only evidence for #54 is a test that finds the word `Resume`.
+These example rows show what remains to verify. The check names are proposals.
+
+| Criterion | Observable result | Named check | Failure it catches | Evidence and revision | Status |
+| --- | --- | --- | --- | --- | --- |
+| R1 desktop | Navigation opens the approved PDF | Desktop résumé destination | Old file | Label only, no build SHA | Unverified |
+| R1 mobile | Menu opens the approved PDF | Mobile résumé destination | Wrong menu URL | Label only, no build SHA | Unverified |
+
+At [test review](#review-the-tests-before-implementation), try a broken example that could pass the assertion.
+`<a href="/archive/">Resume</a>` passes a label check. Compare each destination with the approved target independently.
+Record the actual RED result and wait for explicit human approval of the corrected test SHA before implementation.
+At [handoff](#hand-off-for-human-review), update the same rows with the final build and browser results.
 
 ### Check the review budget
 
@@ -101,16 +145,17 @@ For changes confined to contributor documentation, use the [documentation checkl
 
 1. Start from the agreed base. Commit only the executable tests and any necessary test fixtures or setup.
    Open a draft PR and link the approved plan. Keep product changes out of this revision.
-2. Run the named tests against the unchanged product. Record the base SHA, test commit SHA, command and actual failure.
+2. Run the named tests against the unchanged product. Record the base SHA, test commit SHA, command and actual failure in the slice's table.
    RED means the intended assertion failed for the expected missing behavior.
    A broken install, missing fixture or unrelated error cannot establish RED.
    If a test already passes, explain what it covers and resolve the mismatch with the maintainer.
-3. Explain each assertion in terms of the visitor's experience.
+3. Explain each assertion in terms of the visitor's experience. Try to find a broken case that still passes.
+   Record any counterexample and correct the test before requesting approval.
    For the archive example, a test that only finds the React project would pass even if the filter did nothing.
    Check that the nonmatching project disappears too.
 4. Ask the maintainer to review the executable tests and their failure.
    **Stop here until the maintainer explicitly approves the exact test commit.**
-   Link the human decision and full test SHA in the PR before writing product code.
+   Before writing product code, link the maintainer's approval beside the full test SHA in the table.
 
 Plan approval, silence, a passing check and an agent review cannot substitute for test approval.
 If the criteria, assertions or test revision change, stop affected implementation.
@@ -169,8 +214,15 @@ Record the browser, viewport, expected result and actual result. Stop the server
 
 Update the PR with the issue, approved plan, target, dependencies, diff size and deferred work.
 Link the approved test revision and RED results or the reviewed documentation checklist.
-For each feature criterion, identify the named test and its GREEN result on the final head SHA.
-Attach final commands, results and relevant screenshots for the current head and environment.
+Update the [slice's table](#verify-each-slice) with named GREEN results for the current head SHA and environment.
+Link commands, logs and relevant screenshots once. Mark a result verified only when direct evidence covers that behavior.
+Mark stale, missing, skipped or indirect evidence unverified. Report observed failures separately.
+See [browser checks in #51](https://github.com/FlashGooden/portfolio-v2/issues/51) and [PR evidence in #52](https://github.com/FlashGooden/portfolio-v2/issues/52).
+
+For the résumé example, follow each link in a fresh signed-out browser and confirm the approved PDF opens without a login.
+Record the build SHA, route, browser, viewport, actual destination, result and gaps for each view.
+A passing desktop check leaves an untested mobile destination unverified.
+
 Explain any risk, rollback option and outstanding verification.
 
 Keep the PR in draft while required checks fail or evidence is missing.
@@ -211,3 +263,28 @@ Record release status separately. If deployment is pending, say so.
 After an authorized release, confirm the deployed SHA and check the affected public routes signed out.
 Record results, gaps and the last known good deploy for rollback.
 If a release check fails, notify the maintainer and agree on recovery before acting.
+
+## Learn from the outcome
+
+After delivery, rejection or regression, use `learn-from-the-feature` or review the same evidence in the existing issue or PR.
+Group repeated reports and retries into one incident. Exclude expected RED during development from escaped defects.
+
+1. Compare the expected and actual results. Record where someone noticed the problem and where a check could first have caught it.
+2. Link existing follow-ups first. Check which safeguards ran on the affected revision and whether they could detect the failure.
+   Distinguish a skipped check from a missing assertion. Keep suspected causes separate from confirmed ones.
+3. Explain why no change is needed or recommend up to three actions justified by the evidence.
+   Give each action an owner if known and a closure check that distinguishes a broken case from a working one.
+   Do not automatically create tickets or edit policy.
+
+### Example of a returning visitor
+
+Suppose a service worker is active and the release plan requires a browser profile that visited before the update.
+A fresh preview can pass while a returning visitor still sees an old link.
+With only fresh preview results, mark returning-visitor behavior **unverified**. The missing evidence alone does not establish a regression.
+Link the [revisit check in #54](https://github.com/FlashGooden/portfolio-v2/issues/54) and [release verification in #53](https://github.com/FlashGooden/portfolio-v2/issues/53).
+
+To check the procedure without deploying, serve the previous build locally and confirm the worker controls the page.
+Switch to the candidate build on the same origin. Revisit and reload online with the same profile, cache and worker intact.
+The check should reject an old destination and pass the approved one on both layouts.
+Record both revisions and the observed worker status. A local rehearsal leaves production unverified.
+For a separately authorized release, preserve a production profile before publication and repeat the check with it afterward.
