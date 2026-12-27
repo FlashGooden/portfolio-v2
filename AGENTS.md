@@ -37,7 +37,9 @@ Request [final human review](docs/feature-workflow.md#hand-off-for-human-review)
 
 ## Safety and completion
 
-Never push directly to `master` or any protected branch. Do not access secrets or production data, change hosting settings or deploy without explicit authorization.
+Never push directly to `master` or any protected branch.
+Do not access secrets or production data, change hosting settings or deploy without explicit maintainer authorization.
+If a step requires authorization you don't have, stop and ask the maintainer before proceeding.
 Check [whether a merge could publish the site](docs/feature-workflow.md#check-the-release-before-merging). Pause if the effect is unknown. If merging would publish, get separate release approval first.
 
 Keep the issue open until all required PRs have merged and acceptance passes.

@@ -213,8 +213,13 @@ Record the browser, viewport, expected result and actual result. Stop the server
 ## Hand off for human review
 
 Update the PR with the issue, approved plan, target, dependencies, diff size and deferred work.
-Link the approved test revision and RED results or the reviewed documentation checklist.
-Update the [slice's table](#verify-each-slice) with named GREEN results for the current head SHA and environment.
+Include the evidence for each applicable type of change.
+
+- For product changes, link the approved test revision and RED results. Record named GREEN results for the approved tests.
+- For maintenance, link the completed [maintenance checklist](#verify-maintenance) with baseline and final results.
+- For documentation only, link the [documentation checklist](#verify-documentation-only-changes) reviewed with the maintainer.
+
+Update the [slice's table](#verify-each-slice) with results for the current head SHA and environment.
 Link commands, logs and relevant screenshots once. Mark a result verified only when direct evidence covers that behavior.
 Mark stale, missing, skipped or indirect evidence unverified. Report observed failures separately.
 See [browser checks in #51](https://github.com/FlashGooden/portfolio-v2/issues/51) and [PR evidence in #52](https://github.com/FlashGooden/portfolio-v2/issues/52).
