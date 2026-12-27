@@ -67,8 +67,9 @@ Link the PRs in order and repeat test approval and final review for each layer.
 ### Check the review budget
 
 Aim for **600 changed lines per PR**. The hard cap is **800**.
-Count additions plus deletions against the merge base with that PR's own target.
-Count tests and lockfile changes too. Include uncommitted work in estimates.
+Count additions plus deletions, including tests, against the merge base with that PR's own target.
+Include uncommitted work in estimates. Exclude only the root `package-lock.json` from the budget.
+Report its additions and deletions separately and review them with the dependency changes.
 
 After committing the slice, refresh the target and measure the diff.
 Set `base` to the actual remote target. This example assumes a PR targeting `master`.
@@ -78,13 +79,15 @@ git fetch origin
 base=origin/master
 git rev-parse "$base" HEAD
 git merge-base "$base" HEAD
-git diff --shortstat "$base"...HEAD
+git diff --shortstat "$base"...HEAD -- ':(top,exclude)package-lock.json'
+git diff --numstat "$base"...HEAD -- ':(top)package-lock.json'
 git diff --check "$base"...HEAD
 ```
 
-Report the estimate, actual count, base and head SHAs.
+`--shortstat` shows the budgeted changes. `--numstat` lists lockfile additions, deletions and path. Empty output means zero changes for that group.
+Report the estimate, both counts, base and head SHAs.
 If the next change would exceed scope or the cap, pause and agree on a revised plan first.
-An 800-line diff fits. An 801-line diff needs a split.
+After excluding the lockfile, 800 lines fit and 801 require a split.
 
 For example, a 950-line archive change could start with a filter function, fixtures and tests in a 410-line PR.
 The second PR adds the controls and keyboard tests in 540 lines. It targets the first branch because the controls call the filter.
@@ -92,7 +95,8 @@ Reviewers should be able to run each layer's tests without checking out a later 
 
 ## Review the tests before implementation
 
-Use these steps for each feature slice, including changes to visible site content.
+Apply the RED steps below only to new or changed product behavior, including visible site content.
+For tooling, dependencies or tests that preserve behavior, use the [maintenance checklist](#verify-maintenance).
 For changes confined to contributor documentation, use the [documentation checklist](#verify-documentation-only-changes).
 
 1. Start from the agreed base. Commit only the executable tests and any necessary test fixtures or setup.
@@ -113,6 +117,16 @@ If the criteria, assertions or test revision change, stop affected implementatio
 Get renewed plan approval for changed criteria. Present the current test-only commit against its base and rerun the checks.
 Wait for fresh human approval of that exact test SHA before resuming.
 Keep the original evidence linked so reviewers can see what changed.
+
+### Verify maintenance
+
+For dependency updates, lint setup or tests of existing behavior, keep plan approval and final human review.
+At handoff, link this completed checklist in place of RED evidence.
+If product behavior must change, stop and follow the [feature test review](#review-the-tests-before-implementation).
+
+- [ ] Record the behavior to preserve and the baseline checks. Passing characterization tests are valid without RED.
+- [ ] Verify the change directly. For a new check, show that it catches a known bad example and accepts a valid one.
+- [ ] Rerun the applicable checks and record the commands, revisions and results in the PR.
 
 ### Verify documentation-only changes
 
@@ -143,7 +157,10 @@ The type check covers [scripts](../scripts/) and [tests](../test/).
 Run feature tests separately if the script does not include them.
 Run applicable lint and required CI checks. Report unavailable checks as gaps.
 
-Open [the served site](http://localhost:9000/) and wait for the homepage animation to finish.
+Open [the served site](http://localhost:9000/) in a fresh browser profile for each build.
+For a fresh private session, open a new private window when no other private windows are open.
+Gatsby's service worker can serve a previous build on the first visit. Keep any returning-visitor profile separate.
+Wait for the homepage animation to finish.
 Follow **Archive of projects** and verify the rows on `/archive/`.
 Exercise the changed flow on the affected routes with a keyboard and at desktop and mobile widths.
 Record the browser, viewport, expected result and actual result. Stop the server with Ctrl+C.
@@ -170,7 +187,7 @@ If merging would publish, obtain explicit maintainer release approval **before**
 Final code approval alone does not authorize publication.
 
 Keep deployment and hosting settings unchanged without authorization.
-Never push directly to a protected branch. Keep production data and secrets out of local checks, logs and PRs.
+Never push directly to `master` or any protected branch. Keep production data and secrets out of local checks, logs and PRs.
 Use the [build baseline](build-baseline.md) for known gaps.
 
 ### Merge a stack in order
