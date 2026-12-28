@@ -9,8 +9,34 @@ Use Grilling for product decisions with the maintainer and Ponytail to review co
 Use Pstack for architecture, impact analysis, direct verification, root causes and structural fixes.
 These tools cannot approve work.
 
-When the [templates from #48](https://github.com/FlashGooden/portfolio-v2/issues/48) are available, use their issue and PR fields for these records.
+Choose a [feature](../.github/ISSUE_TEMPLATE/feature.md), [bug](../.github/ISSUE_TEMPLATE/bug.md)
+or [maintenance](../.github/ISSUE_TEMPLATE/maintenance.md) template when [opening an issue](https://github.com/FlashGooden/portfolio-v2/issues/new/choose).
+Use the [PR template](../.github/pull_request_template.md) for each layer.
 Follow `docs/testing.md` once [#50](https://github.com/FlashGooden/portfolio-v2/issues/50) adds it.
+
+## Triage an issue
+
+Add the issue to [Portfolio Refactor](https://github.com/users/FlashGooden/projects/2) if it is missing.
+Check the [labels](https://github.com/FlashGooden/portfolio-v2/labels). The templates apply `enhancement` for features,
+`bug` for defects and `maintenance` for tooling, dependencies or contributor documentation.
+For a blank issue, add the appropriate label during triage.
+
+| Status | Use it when |
+| --- | --- |
+| Backlog | Work hasn't started and the plan still needs approval or a dependency is open. |
+| Ready | The maintainer has approved the plan, dependencies are complete and work can start. |
+| In progress | Work is underway, including a test-only draft awaiting approval or checks after a merge. |
+| In review | The verified PR is waiting for final human review. |
+| Done | All required PRs have merged and acceptance passes on the integrated revision. |
+
+Add `blocked` when a specific dependency or decision stops work.
+This includes Backlog issues waiting on another issue. Record what will unblock the work.
+Move a blocked Ready item back to Backlog. For work already underway, keep its current stage.
+Routine approval waits alone do not need `blocked`. Remove the label when the obstacle clears and reassess the status.
+
+Reference the issue in the PR body with plain text such as `Refs #123`.
+Avoid [closing keywords and Development sidebar links](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+that could close the issue at merge before [integrated acceptance](#finish-the-feature).
 
 ## Agree on the outcome
 
@@ -259,10 +285,9 @@ Use the [build baseline](build-baseline.md) for known gaps.
 
 ## Finish the feature
 
-Update the existing Portfolio Refactor board as work moves into implementation and review.
+Update the [board status](#triage-an-issue) as work moves into implementation and review.
 Link the merged PRs and verify the combined result against every criterion on the integrated revision.
 Only close the issue and mark it done once all required layers have merged and acceptance passes.
-Avoid automatic closing keywords on intermediate PRs.
 
 Record release status separately. If deployment is pending, say so.
 After an authorized release, confirm the deployed SHA and check the affected public routes signed out.
