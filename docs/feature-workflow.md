@@ -29,7 +29,8 @@ For a blank issue, add the appropriate label during triage.
 | In review | The verified PR is waiting for final human review. |
 | Done | All required PRs have merged and acceptance passes on the integrated revision. |
 
-Add `blocked` when a specific dependency or decision stops work. Record what will unblock it.
+Add `blocked` when a specific dependency or decision stops work.
+This includes Backlog issues waiting on another issue. Record what will unblock the work.
 Move a blocked Ready item back to Backlog. For work already underway, keep its current stage.
 Routine approval waits alone do not need `blocked`. Remove the label when the obstacle clears and reassess the status.
 

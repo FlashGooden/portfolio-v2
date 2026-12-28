@@ -36,3 +36,11 @@ Mention whether this was a first visit or a return visit. -->
 Include a case that must keep working. -->
 
 For a change to product behavior, follow the [test review steps](https://github.com/FlashGooden/portfolio-v2/blob/master/docs/feature-workflow.md#review-the-tests-before-implementation).
+
+## Dependencies
+
+<!-- List anything that must happen before work can start. -->
+
+## Plan approval
+
+- [ ] Maintainer approved the scope, criteria, design and verification plan before edits.
