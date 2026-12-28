@@ -80,6 +80,8 @@ const Loader = ({ finishLoading }) => {
     const timeout = setTimeout(() => setIsMounted(true), 10);
     animate();
     return () => clearTimeout(timeout);
+    // Start one timeline per mount. The animate function changes on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

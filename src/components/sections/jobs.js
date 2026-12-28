@@ -177,7 +177,8 @@ const Jobs = ({ data }) => {
     }
   };
 
-  // Only re-run the effect if tabFocus changes
+  // Refocusing on every render would steal focus after a pointer selection.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => focusTab(), [tabFocus]);
 
   const onKeyPressed = e => {
