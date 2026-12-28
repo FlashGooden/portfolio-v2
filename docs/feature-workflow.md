@@ -226,7 +226,8 @@ npm test && npm run serve
 The type check covers [scripts](../scripts/) and [tests](../test/).
 `npm test` checks the runtime and types, builds Gatsby and runs the [smoke tests](../test/smoke.test.js).
 Run feature tests separately if the script does not include them.
-Run applicable lint and required CI checks. Report unavailable checks as gaps.
+Run the [code quality checks](../README.md#check-code-quality) for each PR and record the results separately from `npm test`.
+Run required CI checks. Report unavailable checks as gaps.
 
 Open [the served site](http://localhost:9000/) in a fresh browser profile for each build.
 For a fresh private session, open a new private window when no other private windows are open.

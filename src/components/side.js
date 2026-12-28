@@ -26,6 +26,8 @@ const Side = ({ children, isHome, orientation }) => {
     }
     const timeout = setTimeout(() => setIsMounted(true), 2000);
     return () => clearTimeout(timeout);
+    // Use the initial route for the entrance delay, even if navigation starts early.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

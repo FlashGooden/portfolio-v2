@@ -36,11 +36,51 @@ Stop the development server before building in the same checkout. For a fresh re
 
 The HTTP checks require a successful response and page-specific content on `/` and `/archive/`. The homepage initially serves an animation, so the checks also fetch its Gatsby page data. For a browser check, run `npm run serve`, wait for Troy’s name to appear, then follow **Archive of projects** and confirm the table has project rows. If port 9046 is occupied, free it before rerunning the tests.
 
+## Check code quality
+
+Run these checks for every PR. They work before a Gatsby build and leave the source files alone.
+
+```sh
+npm run lint
+npm run format:check
+node --test test/tooling.test.js
+```
+
+ESLint checks JavaScript correctness, React hooks and JSX accessibility. Warnings fail the command.
+Prettier reports files that need formatting. The [tooling tests](test/tooling.test.js) run the commands
+on valid and broken examples in temporary directories. Run `npm test` separately for types, the build
+and HTTP smoke tests. Use a browser to check keyboard and touch behavior.
+
+Both tools target JavaScript and JSX in the root, `src/`, `scripts/` and `test/`, including `.cjs` and
+`.mjs`. Keep generated output, Markdown and JSON out of formatting changes.
+Use `npx prettier --write src/components/menu.js` for one edited file.
+`npm run format` rewrites **all** matching files. Review its diff before committing.
+The [second PR for #49](https://github.com/FlashGooden/portfolio-v2/issues/49) handles the initial
+formatting differences. Keep those changes separate from the tooling PR.
+
+[Prettier](.prettierrc) uses single quotes in JavaScript, semicolons, trailing commas and a print
+width of 100. It omits parentheses around simple arrow parameters and keeps a multiline JSX
+opening tag's closing bracket on the last prop line.
+
+### Maintain the Gatsby site
+
+- Name React components in PascalCase. Keep styled-components local to the component that uses them.
+  Reuse [theme tokens](src/styles/theme.js), [mixins](src/styles/mixins.js) and [breakpoints](src/styles/media.js).
+  Use BEM names such as `.project-card__title` only when a new global selector is necessary.
+- Keep hook exceptions specific to one line. Changing the dependencies in `Layout`, `Loader`, `Side`
+  or `Jobs` can change scrolling, animation timing or keyboard focus. Revisit each exception when
+  tests cover that interaction. An unused suppression fails lint.
+- Gatsby runs its own linter during development. The [standalone config](eslint.config.mjs)
+  accounts for classic JSX imports and the webpack globals in `Layout` and `Footer`.
+  When moving to Next.js, keep the commands, shared rules and fixtures. Review file targets,
+  remove Gatsby exceptions and add the [Next.js rules](https://nextjs.org/docs/app/api-reference/config/eslint#adding-to-existing-config).
+  Choose the new design system's styling conventions during the rebuild.
+
 ## Where to make changes
 
 - **Homepage** — `src/pages/index.js` queries Markdown under `content/` in the `hero`, `about`, `jobs`, `projects` and `contact` directories. Section components live in `src/components/sections/`.
 - **Projects** — `src/pages/archive.js` builds `/archive/`. Both lists exclude projects with `showInProjects: false`. Individual projects link out to repositories or external sites.
-- **Writing** — `content/posts/` feeds `/pensieve/` and `/pensieve/tags/`. Detail page creation is disabled in `gatsby-node.js`. The missing-page component is `src/pages/404.js`.
+- **Writing** — `content/posts/` feeds `/pensieve/` and `/pensieve/tags/`. Gatsby creates no individual post pages. The missing-page component is `src/pages/404.js`.
 - **Presentation** — `src/components/layout.js` wraps pages. `src/styles/theme.js`, `GlobalStyle.js` and component-level styled-components control appearance.
 - **Configuration** — `src/config/index.js` holds metadata and navigation. `gatsby-config.js` wires plugins and sources, `gatsby-node.js` defines import aliases, and `static/` contains files copied unchanged.
 
